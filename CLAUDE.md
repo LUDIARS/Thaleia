@@ -18,7 +18,13 @@ MUSA「9 女神」の **タレイア** = **施策設計ツール (成否リス�
 
 ## ブランチ + PR 運用
 
-すべての変更は feat ブランチ → PR → squash merge。main 直 push 禁止。AI 実装は 1 PR に集約。
+変更は feat ブランチで commit し、Revisor の local PR で出す
+(`node <LUDIARS_ROOT>/Revisor/src/cli.mjs pr submit ...`、または Concordia の `POST /v1/prs/local`)。
+main 直 push 禁止。AI 実装は 1 PR に集約。
+審査 (登録テスト・情報漏洩・Anatomia・セキュリティ) に通れば自動でマージされ、
+GitHub への公開は Revisor の GitHub App が行う (`gh pr create` / `gh pr merge` など GitHub 直 PR フローは使わない)。
+Gen5: 許可された作業は再確認せず進め、指摘修正・再審査・マージ・反映まで同じ流れで続ける。
+人間の判断が要る事項だけ ask / human-command / human-wait で上げる。
 
 ## コード規約
 

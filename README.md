@@ -95,7 +95,7 @@ npm run typecheck   # tsc --noEmit
 npm test            # vitest run
 ```
 
-すべての変更は feat ブランチ → PR → squash merge。main 直 push 禁止。
+変更は feat ブランチで commit し、Revisor の local PR で出す (main 直 push 禁止)。審査に通れば自動マージされ、GitHub への公開は Revisor の GitHub App が行う。
 
 ## 関係
 
