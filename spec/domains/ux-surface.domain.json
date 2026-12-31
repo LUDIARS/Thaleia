@@ -6,6 +6,12 @@
   "membership": [
     {
       "pathPattern": "(^|/)src/routes/(?:unified-|evaluation-)?viewer\\.ts$"
+    },
+    {
+      "pathPattern": "(^|/)native/src/screens/(?:.*/)?[^/]+$"
+    },
+    {
+      "pathPattern": "(^|/)native/tests/screens/(?:.*/)?[^/]+$"
     }
   ]
 }

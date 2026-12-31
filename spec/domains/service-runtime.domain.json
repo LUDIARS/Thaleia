@@ -9,6 +9,12 @@
     },
     {
       "pathPattern": "(^|/)src/__tests__/(?:.*/)?[^/]+$"
+    },
+    {
+      "pathPattern": "(^|/)native/src/(?:app|runtime)/(?:.*/)?[^/]+$"
+    },
+    {
+      "pathPattern": "(^|/)native/tests/runtime/(?:.*/)?[^/]+$"
     }
   ]
 }

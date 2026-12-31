@@ -9,6 +9,9 @@
     },
     {
       "pathPattern": "(^|/)src/routes/(?:.*/)?[^/]+$"
+    },
+    {
+      "pathPattern": "(^|/)native/tests/routes/(?:.*/)?[^/]+$"
     }
   ]
 }
