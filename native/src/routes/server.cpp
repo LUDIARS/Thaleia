@@ -71,7 +71,8 @@ Reply unmatched(const OriginGate& gate, const RequestHead& head) {
     if (head.method != "OPTIONS")
         return gate.marked(text_reply(kNotFound, "404 Not Found"), head.headers);
     Reply reply(kNoContent, "",
-                {{"access-control-allow-methods", "GET,POST,OPTIONS"},
+                {{"content-type", "text/plain; charset=UTF-8"},
+                 {"access-control-allow-methods", "GET,POST,OPTIONS"},
                  {"access-control-allow-headers", "content-type,authorization"}});
     reply = gate.marked(std::move(reply), head.headers);
     reply.headers.back().second = "Origin, Access-Control-Request-Headers";
