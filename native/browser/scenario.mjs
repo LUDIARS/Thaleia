@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { until } from './chrome.mjs';
 
 const TITLE = '庭 <b>改</b> & "続き"'; // 記号がそのまま文字として出ること
-const click = (page, selector) => page.run((wanted) => document.querySelector(wanted).click(), selector);
+// 図の中の部品には click() が無いので、出来事を送る
+const click = (page, selector) => page.run((wanted) => { document.querySelector(wanted).dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); }, selector);
 const write = (page, selector, value) => page.run((wanted, text) => { document.querySelector(wanted).value = text; }, selector, value);
 const text = (page, selector) => page.run((wanted) => document.querySelector(wanted).textContent, selector);
 const says = (selector, words) => [(wanted, expected) => document.querySelector(wanted)?.textContent.includes(expected), selector, words];
@@ -36,9 +37,9 @@ async function checkEvaluate(page) {
 
   const shown = () => page.run(() => [...document.querySelectorAll('.persona')].filter((each) => each.offsetHeight > 0).map(({ id }) => id));
   assert.deepEqual(await shown(), []);
-  await click(page, '[data-persona="1"]');
+  await click(page, 'svg [data-persona="1"]');
   assert.deepEqual(await shown(), ['persona-1']);
-  await click(page, '[data-persona="0"]');
+  await click(page, 'table [data-persona="0"]');
   assert.deepEqual(await shown(), ['persona-0']);
 }
 
