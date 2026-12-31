@@ -6,6 +6,9 @@
   "membership": [
     {
       "pathPattern": "(^|/)src/llm/(?:.*/)?[^/]+$"
+    },
+    {
+      "pathPattern": "(^|/)native/tests/llm/(?:.*/)?[^/]+$"
     }
   ]
 }

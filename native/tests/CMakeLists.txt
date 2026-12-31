@@ -1,0 +1,7 @@
+thaleia_add_test(support support)
+thaleia_add_test(support support_concepts)
+thaleia_add_test(text normalize)
+thaleia_add_test(runtime config)
+thaleia_add_test(initiative initiative)
+thaleia_add_test(llm claude)
+thaleia_add_test(clients clients)

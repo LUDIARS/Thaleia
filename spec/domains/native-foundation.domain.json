@@ -1,0 +1,32 @@
+{
+  "name": "native-foundation",
+  "description": "C++ 版の土台。 どの領域でも使う小さな部品、 ビルド、 CI、 Node 版との見比べ、 Chrome での操作。",
+  "presetRules": [],
+  "templateRules": [],
+  "membership": [
+    {
+      "pathPattern": "(^|/)native/src/support/(?:.*/)?[^/]+$"
+    },
+    {
+      "pathPattern": "(^|/)native/tests/support/(?:.*/)?[^/]+$"
+    },
+    {
+      "pathPattern": "(^|/)native/tests/helpers/(?:.*/)?[^/]+$"
+    },
+    {
+      "pathPattern": "(^|/)native/tests/CMakeLists\\.txt$"
+    },
+    {
+      "pathPattern": "(^|/)native/(?:cmake|tools|parity|browser)/(?:.*/)?[^/]+$"
+    },
+    {
+      "pathPattern": "(^|/)native/[^/]+$"
+    },
+    {
+      "pathPattern": "(^|/)\\.github/workflows/native\\.yml$"
+    },
+    {
+      "pathPattern": "(^|/)cpp-rules\\.json$"
+    }
+  ]
+}

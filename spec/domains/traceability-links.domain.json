@@ -12,6 +12,15 @@
     },
     {
       "pathPattern": "(^|/)src/unified/(?:.*/)?[^/]+$"
+    },
+    {
+      "pathPattern": "(^|/)native/tests/links/(?:.*/)?[^/]+$"
+    },
+    {
+      "pathPattern": "(^|/)native/tests/trace/(?:.*/)?[^/]+$"
+    },
+    {
+      "pathPattern": "(^|/)native/tests/unified/(?:.*/)?[^/]+$"
     }
   ]
 }

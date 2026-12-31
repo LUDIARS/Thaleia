@@ -6,6 +6,9 @@
   "membership": [
     {
       "pathPattern": "(^|/)src/evaluators/discussion/(?:.*/)?[^/]+$"
+    },
+    {
+      "pathPattern": "(^|/)native/tests/evaluators/test_discussion\\.cpp$"
     }
   ]
 }

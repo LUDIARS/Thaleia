@@ -30,6 +30,15 @@
     },
     {
       "pathPattern": "(^|/)src/text/(?:.*/)?[^/]+$"
+    },
+    {
+      "pathPattern": "(^|/)native/tests/evaluators/test_(?:scores|pipeline)\\.cpp$"
+    },
+    {
+      "pathPattern": "(^|/)native/tests/initiative/(?:.*/)?[^/]+$"
+    },
+    {
+      "pathPattern": "(^|/)native/tests/text/(?:.*/)?[^/]+$"
     }
   ]
 }
