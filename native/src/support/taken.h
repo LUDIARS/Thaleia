@@ -6,11 +6,11 @@
 
 namespace thaleia::support {
 
-[[nodiscard]] constexpr bool is_cut(std::size_t size, double max) {
+[[nodiscard]] inline bool is_cut(std::size_t size, double max) {
     return static_cast<double>(size) > max;
 }
 // max は 0 以上
-[[nodiscard]] constexpr std::size_t taken(std::size_t size, double max) {
+[[nodiscard]] inline std::size_t taken(std::size_t size, double max) {
     return is_cut(size, max) ? static_cast<std::size_t>(max) : size;
 }
 
