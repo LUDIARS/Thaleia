@@ -1,0 +1,56 @@
+/* 一覧と詳細の画面。Node 版の見た目のまま */
+:root{--fg:#1d2230;--muted:#6b7280;--line:#e3e5ea;--bg:#f6f7f9;--brand:#2a6df4;
+ --go:#1f8a4c;--conditional:#b8860b;--defer:#8e44ad;--nogo:#c0392b;--pass:#1f8a4c;--fail:#c0392b}
+*{box-sizing:border-box}
+body{font-family:system-ui,"Yu Gothic UI",sans-serif;margin:0;color:var(--fg);background:#fbfcfe;line-height:1.5}
+header{padding:18px 20px;border-bottom:1px solid var(--line);background:#fff}
+h1{font-size:18px;margin:0}
+.sub{color:var(--muted);font-size:12px;margin-top:4px}
+main{max-width:1120px;margin:0 auto;padding:18px 20px}
+section{margin:18px 0}
+h2{font-size:14px;margin:0 0 10px}
+h3{font-size:13px;margin:16px 0 8px;color:var(--muted)}
+.notice{font-size:12px;color:var(--muted);background:var(--bg);border:1px solid var(--line);
+ border-radius:10px;padding:8px 12px;margin:0 0 14px}
+.notice.warn{color:#92400e;background:#fff7ed;border-color:#fed7aa}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select,textarea{padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;
+ font-family:inherit;background:#fff;color:inherit}
+input,select{min-width:180px}
+textarea{width:100%;min-height:120px;resize:vertical}
+button,.button{display:inline-block;text-decoration:none;padding:10px 16px;border:1px solid var(--brand);background:var(--brand);color:#fff;
+ border-radius:10px;cursor:pointer;font-size:13px}
+.ghost{background:#fff;color:var(--brand)}
+.cards{display:flex;gap:10px;flex-wrap:wrap}
+.card{color:inherit;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:230px;background:#fff;cursor:pointer}
+.card:hover{border-color:var(--brand)}
+.card b{font-size:14px;display:block}
+.card .meta{color:var(--muted);font-size:12px;margin-top:4px}
+.verdict{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;color:#fff}
+.verdict.go{background:var(--go)}
+.verdict.conditional{background:var(--conditional)}
+.verdict.defer{background:var(--defer)}
+.verdict.no-go{background:var(--nogo)}
+.panel{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px}
+.missing{color:#92400e}
+.muted{color:var(--muted);font-size:12px}
+ul{margin:6px 0;padding-left:18px}
+li{margin:2px 0}
+a{color:var(--brand)}
+.spark{display:block}
+.dot{cursor:pointer}
+.panel+.panel,.grid2+.panel,.panel+.grid2{margin-top:14px}
+.form-row{margin-bottom:8px}
+.after{margin-top:8px}
+.score{font-size:20px}
+.personas{margin-top:10px}
+.pass{color:var(--pass)}
+.fail{color:var(--fail)}
+text{font-size:11px;fill:var(--muted)}
+.quadrant-name{fill:#9aa3b2}
+.axis-line{stroke:var(--line)}

@@ -74,11 +74,16 @@ jobs:
         if: matrix.parity
         with:
           node-version: 24
-      - name: Check that the golden files are current
+      - name: Compare with the Node edition
         if: matrix.parity
         run: |
+          npm ci --prefix ..
           node tools/generate_collation_golden.mjs
           git diff --exit-code -- tests
+          node parity/run.mjs --native build/${{ matrix.preset }}/src/thaleia-server
+      - name: Operate the screens in Chrome
+        if: matrix.parity
+        run: node browser/run.mjs --native build/${{ matrix.preset }}/src/thaleia-server --chrome "$(command -v google-chrome)"
 
   windows:
     name: windows (msvc)
