@@ -13,3 +13,14 @@ thaleia_add_test(evaluators pipeline)
 thaleia_add_test(evaluators scores)
 thaleia_add_test(screens screens)
 thaleia_add_test(routes routes)
+
+# Linux の ELF と POSIX の終了シグナルで実サーバーを試す。
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  add_executable(thaleia_test_native_tool native_upstreams/fake_tool.cpp)
+  thaleia_configure(thaleia_test_native_tool)
+  thaleia_add_test(routes native_upstreams)
+  add_dependencies(thaleia_test_routes_native_upstreams thaleia_server thaleia_test_native_tool)
+  target_compile_definitions(thaleia_test_routes_native_upstreams PRIVATE
+    THALEIA_TEST_SERVER="$<TARGET_FILE:thaleia_server>"
+    THALEIA_TEST_TOOL="$<TARGET_FILE:thaleia_test_native_tool>")
+endif()
