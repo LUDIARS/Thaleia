@@ -1,7 +1,7 @@
 // 見比べのために、Node 版と C++ 版を、それぞれ空いているポートと別のデータの置き場所で動かす
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { once } from 'node:events';
+import { on, once } from 'node:events';
 import { createServer } from 'node:net';
 import { dirname, join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
@@ -27,9 +27,20 @@ function environment(port, dataDir, extra) {
   };
 }
 
-async function start(name, command, args, dataDir, extra) {
+async function start(name, command, args, dataDir, extra, { trackUpstreams = false } = {}) {
   const port = await freePort();
-  const child = spawn(command, args, { cwd: repoDir, env: environment(port, dataDir, extra), stdio: ['ignore', 'pipe', 'pipe'] });
+  const stdio = ['ignore', 'pipe', 'pipe'];
+  if (trackUpstreams) stdio.push('ipc');
+  const child = spawn(command, args, { cwd: repoDir, env: environment(port, dataDir, extra), stdio });
+  const upstreamViolations = [];
+  let stopped = false;
+  const closed = trackUpstreams && new Promise((resolve) => child.once('close', (code) => resolve(code)));
+  if (trackUpstreams) {
+    child.on('message', (message) => {
+      if (message?.parityLateFetch !== undefined) upstreamViolations.push(message.parityLateFetch);
+      if (message?.parityStopped === true) stopped = true;
+    });
+  }
   let output = '';
   for (const stream of [child.stdout, child.stderr]) stream.on('data', (chunk) => { output += chunk; });
   const base = `http://127.0.0.1:${port}`;
@@ -41,7 +52,30 @@ async function start(name, command, args, dataDir, extra) {
   return {
     name, base, port, dataDir,
     output: () => output,
+    ...(trackUpstreams && {
+      upstreamViolations,
+      async waitForUpstreams(id) {
+        for await (const [message] of on(child, 'message', { signal: AbortSignal.timeout(25_000) })) {
+          if (message?.parityDone === undefined) continue;
+          assert.equal(message.parityDone, id, 'Node の上流完了通知');
+          return;
+        }
+      },
+    }),
     async stop() {
+      if (trackUpstreams) {
+        const timeout = setTimeout(() => child.kill('SIGKILL'), 25_000);
+        try {
+          if (child.connected) child.send({ parityShutdown: true }, (error) => {
+            if (error) child.kill('SIGKILL');
+          });
+          assert.equal(await closed, 0, `Node の比較プロセスが異常終了:\n${output}`);
+          assert(stopped, 'Node の比較プロセスから終了通知が届かなかった');
+        } finally {
+          clearTimeout(timeout);
+        }
+        return;
+      }
       if (child.exitCode !== null) return;
       const ended = once(child, 'exit');
       child.kill('SIGTERM');
@@ -52,5 +86,7 @@ async function start(name, command, args, dataDir, extra) {
 
 /** nodeArgs: TypeScript を読むための Node の引数。 */
 export const startNode = (dataDir, extra, nodeArgs = ['--import', 'tsx']) =>
-  start('Node 版', process.execPath, [...nodeArgs, join(repoDir, 'src', 'index.ts')], dataDir, extra);
+  start('Node 版', process.execPath,
+    [...nodeArgs, '--import', new URL('./node-upstreams.mjs', import.meta.url).href, join(repoDir, 'src', 'index.ts')],
+    dataDir, extra, { trackUpstreams: true });
 export const startNative = (executable, dataDir, extra) => start('C++ 版', executable, [], dataDir, extra);
