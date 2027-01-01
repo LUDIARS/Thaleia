@@ -19,3 +19,20 @@ thaleia_add_unit(evaluators
           project_facts.cpp targets.cpp ux.cpp
           ../aggregate/verdict.cpp ../rules/banality.cpp ../rules/defer.cpp
   LINK thaleia_initiative thaleia_links thaleia_llm thaleia_text)
+thaleia_add_unit(screens
+  SOURCES charts.cpp detail_screen.cpp list_screen.cpp page.cpp unified_screen.cpp
+  LINK thaleia_evaluators)
+thaleia_embed_text(thaleia_screens style_css "${CMAKE_CURRENT_SOURCE_DIR}/screens/web/style.css")
+thaleia_embed_text(thaleia_screens unified_css "${CMAKE_CURRENT_SOURCE_DIR}/screens/web/unified.css")
+thaleia_embed_text(thaleia_screens app_js "${CMAKE_CURRENT_SOURCE_DIR}/screens/web/app.js")
+thaleia_add_unit(routes
+  SOURCES code_views.cpp initiatives.cpp pages.cpp reply.cpp server.cpp
+  LINK thaleia_screens thaleia_unified)
+
+add_executable(thaleia_server app/main.cpp)
+set_target_properties(thaleia_server PROPERTIES OUTPUT_NAME thaleia-server)
+thaleia_configure(thaleia_server)
+target_link_libraries(thaleia_server PRIVATE thaleia_routes)
+if(WIN32)
+  target_sources(thaleia_server PRIVATE app/windows/utf8_code_page.manifest)
+endif()

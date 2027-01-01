@@ -1,0 +1,9 @@
+# 作り話の辞書
+id = "daily-garden"
+name_ja = "毎日の庭"
+name_en = "Daily garden"
+summary = "毎日 庭 を のぞく。種まき と 収穫 を くり返す"
+tags = ["庭", 'planting', bad]
+genres = ["farming"]
+[more]
+id = "ignored"
