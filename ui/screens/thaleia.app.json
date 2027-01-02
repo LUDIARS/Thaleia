@@ -1,0 +1,22 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "app",
+  "name": "thaleia",
+  "service": "thaleia",
+  "contract": "th-front/1",
+  "title": "Thaleia",
+  "scenes": ["initiatives", "initiative-new", "unified"],
+  "words": {
+    "errors": {
+      "initiative_not_found": "この施策は見つかりません。一覧から選び直してください。",
+      "evaluation_failed": "採点の途中で失敗しました。少し待ってから、もう一度押してください。",
+      "invalid_json": "送った中身を読めませんでした。もう一度送ってください。",
+      "invalid_input": "題名、種類、プロジェクト、本文は、どれも要ります。",
+      "payload_too_large": "本文が長すぎます。8 MB までにしてください。",
+      "origin_forbidden": "Thaleia の画面から開いてください。",
+      "anatomiaProject query is required": "Anatomia のプロジェクト ID を入れてください。",
+      "anatomia_unconfigured": "Anatomia につながっていません。管理している人に知らせてください。",
+      "upstream_failed": "Anatomia か Praeforma から読めませんでした。プロジェクトの ID を確かめてください。"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "initiative-risk",
+  "title": "目新しさと危なさ",
+  "about": "新しく作る物は目新しさを、直す物は壊す危なさを見ます。出ない方は、その施策では見ていません。",
+  "needs": [{ "part": "banality-view", "why": "ほかに似た物が無いかを確かめます。" }, { "part": "degrade-view", "why": "今ある物を壊す前に、先に片づける事を知ります。" }],
+  "state": { "id": "" },
+  "body": [
+    {
+      "type": "row",
+      "body": [
+        { "type": "link", "label": "施策の一覧", "go": "initiatives" },
+        { "type": "link", "label": "判定と点", "go": "initiative", "with": { "id": "{$state.id}" } },
+        { "type": "link", "label": "議論", "go": "initiative-discussion", "with": { "id": "{$state.id}" } },
+        { "type": "link", "label": "目新しさと危なさ", "go": "initiative-risk", "with": { "id": "{$state.id}" } },
+        { "type": "link", "label": "根拠", "go": "initiative-evidence", "with": { "id": "{$state.id}" } }
+      ]
+    },
+    { "type": "text", "value": "一覧から施策を選んでください。", "tone": "soft", "when": { "path": "$state.id", "empty": true } },
+    { "type": "part", "part": "initiative-head", "with": { "id": "{$state.id}" }, "when": { "path": "$state.id", "empty": false } },
+    { "type": "part", "part": "banality-view", "with": { "id": "{$state.id}" }, "when": { "path": "$state.id", "empty": false } },
+    { "type": "part", "part": "degrade-view", "with": { "id": "{$state.id}" }, "when": { "path": "$state.id", "empty": false } }
+  ]
+}

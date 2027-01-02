@@ -1,0 +1,13 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "initiatives",
+  "title": "施策",
+  "about": "企画を入れると、5 つの軸の点と、進めてよいかの判定が出ます。",
+  "needs": [{ "part": "initiative-list", "why": "どの施策が進めてよいかを見比べます。" }, { "part": "upstream-notice", "why": "点が低い訳が、つながっていないサービスにあるかを見分けます。" }],
+  "body": [
+    { "type": "part", "part": "upstream-notice" },
+    { "type": "link", "label": "新しい施策を登録する", "go": "initiative-new" },
+    { "type": "part", "part": "initiative-list", "on": { "open": { "go": "initiative", "with": { "id": "{$event.id}" } } } }
+  ]
+}

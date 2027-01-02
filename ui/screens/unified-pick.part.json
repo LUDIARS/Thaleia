@@ -1,0 +1,26 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "unified-pick",
+  "title": "見比べるプロジェクトを選ぶ所",
+  "props": { "anatomia": { "type": "text", "default": "" }, "praeforma": { "type": "text", "default": "" }, "label": { "type": "text", "default": "" } },
+  "state": { "anatomia": "{$props.anatomia}", "praeforma": "{$props.praeforma}", "label": "{$props.label}" },
+  "emits": { "load": ["anatomia", "praeforma", "label"] },
+  "body": [
+    {
+      "type": "row",
+      "body": [
+        { "type": "filter", "state": "anatomia", "label": "Anatomia のプロジェクト ID (要ります)", "as": "text" },
+        { "type": "filter", "state": "praeforma", "label": "Praeforma のプロジェクト ID", "as": "text" },
+        { "type": "filter", "state": "label", "label": "見出しに出す名前", "as": "text" }
+      ]
+    },
+    {
+      "type": "link",
+      "label": "読み込む",
+      "emit": { "event": "load", "with": { "anatomia": "{$state.anatomia}", "praeforma": "{$state.praeforma}", "label": "{$state.label}" } },
+      "when": { "path": "$state.anatomia", "empty": false }
+    },
+    { "type": "text", "value": "Anatomia のプロジェクト ID を入れてください。", "tone": "soft", "when": { "path": "$state.anatomia", "empty": true } }
+  ]
+}

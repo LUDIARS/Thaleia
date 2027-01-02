@@ -1,0 +1,64 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "persona-list",
+  "title": "議論した人ごとの点と発言",
+  "props": { "id": { "type": "text" } },
+  "reads": { "one": { "op": "initiatives.get", "input": { "id": "{$props.id}" } } },
+  "words": { "quadrant": { "I": "I 推進", "II": "II 条件つき", "III": "III 考え直す", "IV": "IV 却下" } },
+  "body": [
+    {
+      "type": "section",
+      "title": "1 人ずつの点と発言",
+      "body": [
+        {
+          "type": "list",
+          "from": "$reads.one.evaluation.discussion.personas",
+          "key": "personaId",
+          "title": "{displayName}",
+          "limit": 1000,
+          "empty": "議論した人がいません。",
+          "badges": [
+            { "value": "合格", "tone": "good", "when": { "path": "pass", "is": true } },
+            { "value": "不合格", "tone": "bad", "when": { "path": "pass", "is": false } },
+            { "value": "{quadrant|words:quadrant}" }
+          ],
+          "lines": ["点 {internal|number}。この人の合格の線は {threshold|number}"],
+          "body": [
+            {
+              "type": "fold",
+              "title": "点の内訳と発言",
+              "body": [
+                {
+                  "type": "detail",
+                  "rows": [
+                    { "label": "特徴", "value": "{traits|join}" },
+                    { "label": "作れそうか (-1〜1)", "value": "{feasibility|number}" },
+                    { "label": "体験の価値 (-1〜1)", "value": "{experienceValue|number}" },
+                    { "label": "意見の強さ (0〜1)", "value": "{breakdown.opinion|number}" },
+                    { "label": "まわりとの合い方 (0〜1)", "value": "{breakdown.consensus|number}" },
+                    { "label": "特徴との合い方 (0〜1)", "value": "{breakdown.traitFit|number}" }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "from": "utterances",
+                  "key": "id",
+                  "title": "{content}",
+                  "empty": "発言はありません。",
+                  "badges": [
+                    { "value": "賛成", "tone": "good", "when": { "path": "agree", "is": true } },
+                    { "value": "反対", "tone": "bad", "when": { "path": "agree", "is": false } },
+                    { "value": "賛否は不明", "tone": "soft", "when": { "path": "agree", "empty": true } }
+                  ],
+                  "lines": [{ "value": "点 {score|number}", "when": { "path": "score", "empty": false } }]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "when": { "path": "$reads.one.evaluation.discussion", "empty": false }
+    }
+  ]
+}

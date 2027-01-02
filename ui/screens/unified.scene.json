@@ -1,0 +1,39 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "unified",
+  "title": "仕様とコードの見比べ",
+  "about": "コードから見つけたドメインと仕様を、1 つの表で見比べます。",
+  "needs": [
+    { "part": "unified-pick", "why": "見比べるプロジェクトを決めます。" },
+    { "part": "unified-domains", "why": "仕様だけの所と、コードだけの所を見つけます。" },
+    { "part": "unified-specs", "why": "まだ実装の無い仕様を見つけます。" }
+  ],
+  "state": { "anatomia": "", "praeforma": "", "label": "" },
+  "body": [
+    {
+      "type": "part",
+      "part": "unified-pick",
+      "with": { "anatomia": "{$state.anatomia}", "praeforma": "{$state.praeforma}", "label": "{$state.label}" },
+      "on": { "load": { "go": "unified", "with": { "anatomia": "{$event.anatomia}", "praeforma": "{$event.praeforma}", "label": "{$event.label}" } } }
+    },
+    {
+      "type": "part",
+      "part": "unified-summary",
+      "with": { "anatomia": "{$state.anatomia}", "praeforma": "{$state.praeforma}", "label": "{$state.label}" },
+      "when": { "path": "$state.anatomia", "empty": false }
+    },
+    {
+      "type": "part",
+      "part": "unified-domains",
+      "with": { "anatomia": "{$state.anatomia}", "praeforma": "{$state.praeforma}", "label": "{$state.label}" },
+      "when": { "path": "$state.anatomia", "empty": false }
+    },
+    {
+      "type": "part",
+      "part": "unified-specs",
+      "with": { "anatomia": "{$state.anatomia}", "praeforma": "{$state.praeforma}", "label": "{$state.label}" },
+      "when": { "path": "$state.anatomia", "empty": false }
+    }
+  ]
+}

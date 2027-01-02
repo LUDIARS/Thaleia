@@ -1,0 +1,96 @@
+{
+ "format": "thaleia-ui-io/1",
+ "scene": "initiative",
+ "title": "判定と点",
+ "address": "#initiative",
+ "menu": false,
+ "own": false,
+ "state": {"id":""},
+ "needs": [
+  {"part":"initiative-verdict","why":"進めてよいかと、その確からしさを見ます。"},
+  {"part":"initiative-evaluate","why":"企画を採点し、直した後にもう一度採点します。"},
+  {"part":"axis-list","why":"どの軸が弱いかを見ます。"},
+  {"part":"reason-list","why":"何を直せば進められるかを知ります。"}
+ ],
+ "parts": ["axis-list","initiative-evaluate","initiative-head","initiative-verdict","reason-list","upstream-notice"],
+ "reads": [
+  {
+   "op": "config.get",
+   "level": "read",
+   "about": "つながっている外のサービス",
+   "route": "GET /api/config",
+   "input": {},
+   "output": {
+    "anatomia": {"type":"boolean","text":"真偽","required":true},
+    "augur": {"type":"boolean","text":"真偽","required":true},
+    "discutere": {"type":"boolean","text":"真偽","required":true},
+    "genius": {"type":"boolean","text":"真偽","required":true},
+    "ludus": {"type":"boolean","text":"真偽","required":true}
+   },
+   "empty": [],
+   "errors": {"origin_forbidden":"Thaleia の画面から開いてください。"},
+   "parts": ["upstream-notice"]
+  },
+  {
+   "op": "initiatives.get",
+   "level": "read",
+   "about": "施策 1 件と、いちばん新しい採点、前回との差",
+   "route": "GET /api/initiatives/{id}",
+   "input": {"id":{"type":"string","maxLength":128,"required":true,"from":["{$props.id}"]}},
+   "output": {
+    "diff.axisDeltas[].axis": {"type":"string","enum":["ux","cost","ai-feasibility","domain","discussion"],"text":"`ux` `cost` `ai-feasibility` `domain` `discussion`","required":false},
+    "diff.axisDeltas[].delta": {"type":"number","text":"数","required":false},
+    "diff.totalDelta": {"type":["number","null"],"text":"数 (空あり)","required":false},
+    "evaluation": {"type":["object","null"],"text":"組 (空あり)","required":true},
+    "evaluation.axes": {"type":"array","text":"並び","required":false},
+    "evaluation.axes[].axis": {"type":"string","enum":["ux","cost","ai-feasibility","domain","discussion"],"text":"`ux` `cost` `ai-feasibility` `domain` `discussion`","required":false},
+    "evaluation.axes[].confidence": {"type":"number","text":"数","required":false},
+    "evaluation.axes[].missing": {"type":"array","text":"並び","required":false},
+    "evaluation.axes[].score": {"type":"number","text":"数","required":false},
+    "evaluation.conditions": {"type":"array","text":"文字の並び","required":false},
+    "evaluation.confidence": {"type":"number","text":"数","required":false},
+    "evaluation.evaluatedAt": {"type":"string","text":"ISO 8601 の時刻","required":false},
+    "evaluation.reasons": {"type":"array","text":"文字の並び","required":false},
+    "evaluation.total": {"type":"number","text":"数","required":false},
+    "evaluation.verdict": {"type":"string","enum":["go","conditional","defer","no-go"],"text":"`go` `conditional` `defer` `no-go`","required":false},
+    "initiative.discutere.gapId": {"type":"string","text":"文字","required":false},
+    "initiative.id": {"type":"string","text":"文字","required":true},
+    "initiative.kind": {"type":"string","enum":["new-content","improvement"],"text":"`new-content` `improvement`","required":true},
+    "initiative.project": {"type":"string","text":"文字","required":true},
+    "initiative.repoPath": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "initiative.title": {"type":"string","text":"文字","required":true}
+   },
+   "empty": ["前回の採点はありません。"],
+   "errors": {"initiative_not_found":"この施策は見つかりません。一覧から選び直してください。","origin_forbidden":"Thaleia の画面から開いてください。"},
+   "note": "history は新しい 20 回分を、古い順に返す。",
+   "parts": ["axis-list","initiative-evaluate","initiative-head","initiative-verdict","reason-list"]
+  },
+  {
+   "op": "initiatives.hold",
+   "level": "read",
+   "about": "確からしさが足りず、判定を保留と扱うかどうか",
+   "route": "GET /api/initiatives/{id}/hold",
+   "planned": {"route":"GET /api/initiatives/{id}/hold","why":"今は HTML でだけ返す (`native/src/screens/detail_screen.cpp` の heading_panel が、確からしさと 0.5 を比べている)。宣言には大小の比べが無いので、結果の欄が要る。`initiatives.get` の答えに足してもよい。"},
+   "input": {"id":{"type":"string","maxLength":128,"required":true,"from":["{$props.id}"]}},
+   "output": {"held":{"type":"boolean","text":"真偽","required":true},"limit":{"type":"number","text":"数","required":true}},
+   "empty": [],
+   "errors": {"initiative_not_found":"この施策は見つかりません。一覧から選び直してください。","origin_forbidden":"Thaleia の画面から開いてください。"},
+   "parts": ["initiative-verdict"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "initiatives.evaluate",
+   "level": "human",
+   "about": "施策を採点する。AI と外のサービスに聞くので数分かかる",
+   "route": "POST /api/initiatives/{id}/evaluate",
+   "input": {"id":{"type":"string","maxLength":128,"required":true,"from":["{$props.id}"]}},
+   "confirm": true,
+   "output": {"evaluation.total":{"type":"number","text":"数","required":true}},
+   "errors": {"initiative_not_found":"この施策は見つかりません。一覧から選び直してください。","evaluation_failed":"採点の途中で失敗しました。少し待ってから、もう一度押してください。","origin_forbidden":"Thaleia の画面から開いてください。"},
+   "note": "議論の番号が無い施策では、Discutere に新しい議論を作り、その番号を施策に残す (`native/src/evaluators/discussion/engine.cpp`)。AI の使用量も減るので、人が押す操作にした。",
+   "parts": ["initiative-evaluate"]
+  }
+ ],
+ "links": ["#initiative","#initiative-discussion","#initiative-evidence","#initiative-risk","#initiatives"]
+}

@@ -1,0 +1,70 @@
+{
+ "format": "thaleia-ui-io/1",
+ "scene": "unified",
+ "title": "仕様とコードの見比べ",
+ "about": "コードから見つけたドメインと仕様を、1 つの表で見比べます。",
+ "address": "#unified",
+ "menu": true,
+ "own": false,
+ "state": {"anatomia":"","praeforma":"","label":""},
+ "needs": [{"part":"unified-pick","why":"見比べるプロジェクトを決めます。"},{"part":"unified-domains","why":"仕様だけの所と、コードだけの所を見つけます。"},{"part":"unified-specs","why":"まだ実装の無い仕様を見つけます。"}],
+ "parts": ["unified-domains","unified-pick","unified-specs","unified-summary"],
+ "reads": [
+  {
+   "op": "unified.get",
+   "level": "read",
+   "about": "ドメインごとに、仕様とコードを並べた表",
+   "route": "GET /api/unified",
+   "input": {
+    "anatomiaProject": {"type":"string","required":true,"from":["{$props.anatomia}"]},
+    "pfProject": {"type":"string","required":false,"from":["{$props.praeforma}"]},
+    "label": {"type":"string","required":false,"from":["{$props.label}"]}
+   },
+   "output": {
+    "domains[].domain": {"type":"string","text":"文字","required":true},
+    "domains[].implementorCount": {"type":"integer","text":"整数","required":true},
+    "domains[].praeformaSpecs": {"type":"array","text":"並び","required":true},
+    "domains[].praeformaSpecs[].code": {"type":"string","text":"文字","required":true},
+    "domains[].praeformaSpecs[].key": {"type":"string","text":"文字","required":true},
+    "domains[].praeformaSpecs[].title": {"type":"string","text":"文字","required":true},
+    "domains[].specLinks": {"type":"array","text":"並び","required":true},
+    "domains[].specLinks[].clauseFile": {"type":"string","text":"文字","required":true},
+    "domains[].specLinks[].clauseHeading": {"type":"string","text":"文字","required":true},
+    "domains[].status": {"type":"string","enum":["covered","spec-only","code-only","anatomia-only"],"text":"`covered` `spec-only` `code-only` `anatomia-only`","required":true},
+    "generatedAt": {"type":"string","text":"ISO 8601 の時刻","required":true},
+    "mode": {"type":"string","enum":["integrated","anatomia-only"],"text":"`integrated` `anatomia-only`","required":true},
+    "project": {"type":"string","text":"文字","required":true},
+    "specs[].code": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "specs[].implemented": {"type":"boolean","text":"真偽","required":true},
+    "specs[].key": {"type":"string","text":"文字","required":true},
+    "specs[].linkedDomains": {"type":"array","text":"文字の並び","required":true},
+    "specs[].linkedFunctions": {"type":"array","text":"並び","required":true},
+    "specs[].linkedFunctions[].id": {"type":"string","text":"文字","required":true},
+    "specs[].linkedFunctions[].name": {"type":"string","text":"文字","required":true},
+    "specs[].linkedFunctions[].path": {"type":"string","text":"文字","required":true},
+    "specs[].source": {"type":"string","enum":["praeforma","anatomia-link"],"text":"`praeforma` `anatomia-link`","required":true},
+    "specs[].targetDomains": {"type":"array","text":"文字の並び","required":true},
+    "specs[].title": {"type":"string","text":"文字","required":true},
+    "summary.anatomiaSpecClauses": {"type":"integer","text":"整数","required":true},
+    "summary.codeOnlyDomains": {"type":"integer","text":"整数","required":true},
+    "summary.coveredDomains": {"type":"integer","text":"整数","required":true},
+    "summary.domains": {"type":"integer","text":"整数","required":true},
+    "summary.praeformaSpecs": {"type":"integer","text":"整数","required":true},
+    "summary.specOnlyDomains": {"type":"integer","text":"整数","required":true},
+    "summary.specs": {"type":"integer","text":"整数","required":true},
+    "warnings": {"type":"array","text":"`praeforma_unconfigured`の並び","required":true}
+   },
+   "empty": ["ドメインはありません。","仕様はありません。"],
+   "errors": {
+    "anatomiaProject query is required": "Anatomia のプロジェクト ID を入れてください。",
+    "anatomia_unconfigured": "Anatomia につながっていません。管理している人に知らせてください。",
+    "upstream_failed": "Anatomia か Praeforma から読めませんでした。プロジェクトの ID を確かめてください。",
+    "origin_forbidden": "Thaleia の画面から開いてください。"
+   },
+   "note": "上流の 2 つのサービスに、その場で聞く。大きいプロジェクトでは時間がかかる。",
+   "parts": ["unified-domains","unified-specs","unified-summary"]
+  }
+ ],
+ "acts": [],
+ "links": ["#unified"]
+}

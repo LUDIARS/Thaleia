@@ -1,0 +1,11 @@
+{
+  "initiatives.hold": {
+    "level": "read",
+    "about": "確からしさが足りず、判定を保留と扱うかどうか",
+    "route": "GET /api/initiatives/{id}/hold",
+    "why": "今は HTML でだけ返す (`native/src/screens/detail_screen.cpp` の heading_panel が、確からしさと 0.5 を比べている)。宣言には大小の比べが無いので、結果の欄が要る。`initiatives.get` の答えに足してもよい。",
+    "input": { "id": "text:128" },
+    "output": { "held": "flag", "limit": "number" },
+    "errors": ["initiative_not_found", "origin_forbidden"]
+  }
+}

@@ -1,0 +1,7 @@
+{
+ "format": "ludiars-ui/1",
+ "kind": "operations",
+ "name": "thaleia",
+ "contract": "th-front/1",
+ "operations": {"initiatives.hold":{"level":"read","about":"確からしさが足りず、判定を保留と扱うかどうか","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string","maxLength":128}},"required":["id"]}}}
+}

@@ -1,0 +1,57 @@
+{
+ "format": "thaleia-ui-io/1",
+ "scene": "initiatives",
+ "title": "施策",
+ "about": "企画を入れると、5 つの軸の点と、進めてよいかの判定が出ます。",
+ "address": "#initiatives",
+ "menu": true,
+ "own": false,
+ "state": {},
+ "needs": [{"part":"initiative-list","why":"どの施策が進めてよいかを見比べます。"},{"part":"upstream-notice","why":"点が低い訳が、つながっていないサービスにあるかを見分けます。"}],
+ "parts": ["initiative-list","upstream-notice"],
+ "reads": [
+  {
+   "op": "config.get",
+   "level": "read",
+   "about": "つながっている外のサービス",
+   "route": "GET /api/config",
+   "input": {},
+   "output": {
+    "anatomia": {"type":"boolean","text":"真偽","required":true},
+    "augur": {"type":"boolean","text":"真偽","required":true},
+    "discutere": {"type":"boolean","text":"真偽","required":true},
+    "genius": {"type":"boolean","text":"真偽","required":true},
+    "ludus": {"type":"boolean","text":"真偽","required":true}
+   },
+   "empty": [],
+   "errors": {"origin_forbidden":"Thaleia の画面から開いてください。"},
+   "parts": ["upstream-notice"]
+  },
+  {
+   "op": "initiatives.list",
+   "level": "read",
+   "about": "施策の一覧。新しく変わった物から",
+   "route": "GET /api/initiatives",
+   "input": {},
+   "output": {
+    "items[].history": {"type":"array","text":"並び","required":true},
+    "items[].history[]": {"type":"object","text":"組","required":true},
+    "items[].id": {"type":"string","text":"文字","required":true},
+    "items[].kind": {"type":"string","enum":["new-content","improvement"],"text":"`new-content` `improvement`","required":true},
+    "items[].latest": {"type":["object","null"],"text":"組 (空あり)","required":true},
+    "items[].latest.confidence": {"type":"number","text":"数","required":false},
+    "items[].latest.evaluatedAt": {"type":"string","text":"ISO 8601 の時刻","required":false},
+    "items[].latest.total": {"type":"number","text":"数","required":false},
+    "items[].latest.verdict": {"type":"string","enum":["go","conditional","defer","no-go"],"text":"`go` `conditional` `defer` `no-go`","required":false},
+    "items[].project": {"type":"string","text":"文字","required":true},
+    "items[].title": {"type":"string","text":"文字","required":true}
+   },
+   "empty": ["まだ施策がありません。"],
+   "errors": {"origin_forbidden":"Thaleia の画面から開いてください。"},
+   "note": "history は新しい 20 回分を、古い順に返す。",
+   "parts": ["initiative-list"]
+  }
+ ],
+ "acts": [],
+ "links": ["#initiative","#initiative-new"]
+}

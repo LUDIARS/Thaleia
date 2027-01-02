@@ -1,0 +1,23 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "initiative-evidence",
+  "title": "根拠",
+  "needs": [{ "part": "evidence-list", "why": "点の元になった事と、読めなかった物を確かめます。" }],
+  "state": { "id": "" },
+  "body": [
+    {
+      "type": "row",
+      "body": [
+        { "type": "link", "label": "施策の一覧", "go": "initiatives" },
+        { "type": "link", "label": "判定と点", "go": "initiative", "with": { "id": "{$state.id}" } },
+        { "type": "link", "label": "議論", "go": "initiative-discussion", "with": { "id": "{$state.id}" } },
+        { "type": "link", "label": "目新しさと危なさ", "go": "initiative-risk", "with": { "id": "{$state.id}" } },
+        { "type": "link", "label": "根拠", "go": "initiative-evidence", "with": { "id": "{$state.id}" } }
+      ]
+    },
+    { "type": "text", "value": "一覧から施策を選んでください。", "tone": "soft", "when": { "path": "$state.id", "empty": true } },
+    { "type": "part", "part": "initiative-head", "with": { "id": "{$state.id}" }, "when": { "path": "$state.id", "empty": false } },
+    { "type": "part", "part": "evidence-list", "with": { "id": "{$state.id}" }, "when": { "path": "$state.id", "empty": false } }
+  ]
+}

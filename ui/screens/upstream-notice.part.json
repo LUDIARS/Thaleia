@@ -1,0 +1,29 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "upstream-notice",
+  "title": "つながっていない外のサービスの知らせ",
+  "reads": { "config": { "op": "config.get" } },
+  "body": [
+    {
+      "type": "section",
+      "body": [
+        { "type": "text", "value": "つながっていないサービスがあります。関わる軸は 0 点にせず、読めなかった物として確からしさを下げます。", "tone": "warn" },
+        { "type": "text", "value": "Anatomia: コードの広さと、今の作りを読めません。", "when": { "path": "$reads.config.anatomia", "is": false } },
+        { "type": "text", "value": "Discutere: 議論での賛成を読めません。", "when": { "path": "$reads.config.discutere", "is": false } },
+        { "type": "text", "value": "Augur: テストの計画を読めません。", "when": { "path": "$reads.config.augur", "is": false } },
+        { "type": "text", "value": "Genius: 過去の判断を読めません。", "when": { "path": "$reads.config.genius", "is": false } },
+        { "type": "text", "value": "Ludus: 似たゲームと比べられません。", "when": { "path": "$reads.config.ludus", "is": false } }
+      ],
+      "when": {
+        "any": [
+          { "path": "$reads.config.anatomia", "is": false },
+          { "path": "$reads.config.discutere", "is": false },
+          { "path": "$reads.config.augur", "is": false },
+          { "path": "$reads.config.genius", "is": false },
+          { "path": "$reads.config.ludus", "is": false }
+        ]
+      }
+    }
+  ]
+}

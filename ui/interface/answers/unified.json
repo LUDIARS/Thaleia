@@ -1,0 +1,55 @@
+{
+  "unified.get": {
+    "level": "read",
+    "about": "ドメインごとに、仕様とコードを並べた表",
+    "route": "GET /api/unified",
+    "at": "native/src/routes/code_views.cpp",
+    "input": { "anatomiaProject": "text", "pfProject?": "text", "label?": "text" },
+    "output": {
+      "project": "text",
+      "pfProject": "text?",
+      "anatomiaProject": "text",
+      "generatedAt": "iso",
+      "mode": "=integrated|anatomia-only",
+      "warnings": ["=praeforma_unconfigured"],
+      "domains": [
+        {
+          "domain": "text",
+          "source": "=both|praeforma|anatomia",
+          "implementorCount": "integer",
+          "functions": [{ "id": "text", "name": "text", "path": "text" }],
+          "specLinks": [{ "clauseHeading": "text", "clauseFile": "text", "confidence": "number", "ratified": "flag" }],
+          "praeformaSpecs": [{ "key": "text", "code": "text", "title": "text", "status?": "text", "priority?": "text" }],
+          "status": "=covered|spec-only|code-only|anatomia-only"
+        }
+      ],
+      "specs": [
+        {
+          "key": "text",
+          "source": "=praeforma|anatomia-link",
+          "code": "text?",
+          "title": "text",
+          "clauseFile": "text?",
+          "status?": "text",
+          "priority?": "text",
+          "targetDomains": ["text"],
+          "linkedDomains": ["text"],
+          "linkedFunctions": [{ "id": "text", "name": "text", "path": "text" }],
+          "implemented": "flag"
+        }
+      ],
+      "summary": {
+        "domains": "integer",
+        "specs": "integer",
+        "praeformaSpecs": "integer",
+        "anatomiaSpecClauses": "integer",
+        "coveredDomains": "integer",
+        "specOnlyDomains": "integer",
+        "codeOnlyDomains": "integer",
+        "linkedFunctions": "integer"
+      }
+    },
+    "errors": ["anatomiaProject query is required", "anatomia_unconfigured", "upstream_failed", "origin_forbidden"],
+    "note": "上流の 2 つのサービスに、その場で聞く。大きいプロジェクトでは時間がかかる。"
+  }
+}

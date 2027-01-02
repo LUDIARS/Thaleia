@@ -1,0 +1,36 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "persona-map",
+  "title": "議論した人の立ち位置",
+  "props": { "id": { "type": "text" } },
+  "reads": { "one": { "op": "initiatives.get", "input": { "id": "{$props.id}" } } },
+  "body": [
+    { "type": "text", "value": "議論の結果はありません。採点していないか、議論を読めませんでした。", "tone": "soft", "when": { "path": "$reads.one.evaluation.discussion", "empty": true } },
+    {
+      "type": "section",
+      "title": "立ち位置",
+      "body": [
+        { "type": "text", "value": "右ほど作れそう、上ほど体験の価値が高い、という見方です。点が大きいほど賛成の点が高い人です。", "tone": "soft" },
+        { "type": "custom", "draw": "persona-map", "with": { "personas": "{$reads.one.evaluation.discussion.personas}" } },
+        {
+          "type": "grid",
+          "columns": 4,
+          "body": [
+            { "type": "stat", "label": "I 推進 (人)", "value": "{$reads.one.evaluation.discussion.quadrantCounts.I}" },
+            { "type": "stat", "label": "II 条件つき (人)", "value": "{$reads.one.evaluation.discussion.quadrantCounts.II}" },
+            { "type": "stat", "label": "III 考え直す (人)", "value": "{$reads.one.evaluation.discussion.quadrantCounts.III}" },
+            { "type": "stat", "label": "IV 却下 (人)", "value": "{$reads.one.evaluation.discussion.quadrantCounts.IV}" }
+          ]
+        },
+        {
+          "type": "text",
+          "value": "Discutere の議論の番号 {$reads.one.evaluation.discussion.gapId}",
+          "tone": "soft",
+          "when": { "path": "$reads.one.evaluation.discussion.gapId", "empty": false }
+        }
+      ],
+      "when": { "path": "$reads.one.evaluation.discussion", "empty": false }
+    }
+  ]
+}

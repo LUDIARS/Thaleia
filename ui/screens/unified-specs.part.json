@@ -1,0 +1,45 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "unified-specs",
+  "title": "仕様ごとの実装",
+  "props": { "anatomia": { "type": "text" }, "praeforma": { "type": "text", "default": "" }, "label": { "type": "text", "default": "" } },
+  "reads": { "view": { "op": "unified.get", "input": { "anatomiaProject": "{$props.anatomia}", "pfProject": "{$props.praeforma}", "label": "{$props.label}" } } },
+  "words": { "source": { "praeforma": "Praeforma の仕様", "anatomia-link": "コードにつながった仕様の節" } },
+  "body": [
+    {
+      "type": "section",
+      "title": "仕様",
+      "body": [
+        {
+          "type": "list",
+          "from": "$reads.view.specs",
+          "key": "key",
+          "title": "{code??title}",
+          "limit": 2000,
+          "empty": "仕様はありません。",
+          "badges": [
+            { "value": "実装あり", "tone": "good", "when": { "path": "implemented", "is": true } },
+            { "value": "実装なし", "tone": "warn", "when": { "path": "implemented", "is": false } }
+          ],
+          "lines": [
+            { "value": "{title}", "when": { "path": "code", "empty": false } },
+            "{source|words:source}",
+            { "value": "対象のドメイン {targetDomains|join}", "when": { "path": "targetDomains", "empty": false } },
+            { "value": "つながったドメイン {linkedDomains|join}", "when": { "path": "linkedDomains", "empty": false } },
+            { "value": "ドメインなし", "tone": "soft", "when": [{ "path": "targetDomains", "empty": true }, { "path": "linkedDomains", "empty": true }] }
+          ],
+          "body": [
+            {
+              "type": "fold",
+              "title": "つながった関数 {linkedFunctions|count} 個",
+              "body": [{ "type": "list", "from": "linkedFunctions", "key": "id", "title": "{name}", "lines": ["{path}"] }],
+              "when": { "path": "linkedFunctions", "empty": false }
+            },
+            { "type": "text", "value": "つながった関数はありません。", "tone": "soft", "when": { "path": "linkedFunctions", "empty": true } }
+          ]
+        }
+      ]
+    }
+  ]
+}

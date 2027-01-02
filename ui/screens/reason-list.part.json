@@ -1,0 +1,22 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "reason-list",
+  "title": "点が下がった訳と、進めるための条件",
+  "props": { "id": { "type": "text" } },
+  "reads": { "one": { "op": "initiatives.get", "input": { "id": "{$props.id}" } } },
+  "body": [
+    {
+      "type": "section",
+      "title": "点が下がった訳",
+      "body": [{ "type": "text", "value": "{$reads.one.evaluation.reasons|join:／|or:下がった所はありません。}" }],
+      "when": { "path": "$reads.one.evaluation", "empty": false }
+    },
+    {
+      "type": "section",
+      "title": "これを満たせば進められます",
+      "body": [{ "type": "text", "value": "{$reads.one.evaluation.conditions|join:／|or:条件はありません。}" }],
+      "when": { "path": "$reads.one.evaluation.verdict", "is": "conditional" }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "initiative-form",
+  "title": "施策を登録する所",
+  "emits": { "made": ["id"] },
+  "body": [
+    {
+      "type": "form",
+      "fields": [
+        { "name": "title", "label": "題名", "input": "text", "required": true },
+        {
+          "name": "kind",
+          "label": "種類",
+          "input": "select",
+          "required": true,
+          "value": "new-content",
+          "options": [{ "value": "new-content", "label": "新しく作る" }, { "value": "improvement", "label": "直して良くする" }],
+          "hint": "新しく作る物は目新しさを、直す物は壊す危なさを、合わせて見ます。"
+        },
+        { "name": "project", "label": "Anatomia のプロジェクト ID", "input": "text", "required": true, "hint": "どのコードに手を入れるかを調べるのに使います。" },
+        { "name": "body", "label": "企画の本文", "input": "textarea", "required": true, "hint": "Markdown で書けます。" },
+        { "name": "repoPath", "label": "リポジトリの場所", "input": "text", "hint": "書くと、Augur にテストの計画を聞けます。" },
+        { "name": "gapId", "label": "Discutere の議論の番号", "input": "text", "hint": "空なら、採点の時に新しい議論を作ります。" },
+        { "name": "gameId", "label": "比べるゲームの番号", "input": "text", "hint": "空なら、知っているゲームの全部と比べます。" }
+      ],
+      "submit": {
+        "label": "登録する",
+        "op": "initiatives.create",
+        "look": "main",
+        "done": "登録しました。次に採点してください。",
+        "emit": { "event": "made", "with": { "id": "{$result.id}" } }
+      }
+    }
+  ]
+}
