@@ -1,0 +1,33 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "unified-summary",
+  "title": "仕様とコードの対応の数",
+  "props": { "anatomia": { "type": "text" }, "praeforma": { "type": "text", "default": "" }, "label": { "type": "text", "default": "" } },
+  "reads": { "view": { "op": "unified.get", "input": { "anatomiaProject": "{$props.anatomia}", "pfProject": "{$props.praeforma}", "label": "{$props.label}" } } },
+  "words": { "mode": { "integrated": "Praeforma の仕様と合わせて見ています", "anatomia-only": "コードの側だけを見ています" } },
+  "body": [
+    {
+      "type": "section",
+      "title": "{$reads.view.project}",
+      "body": [
+        { "type": "text", "value": "{$reads.view.mode|words:mode}。{$reads.view.generatedAt|datetime} に作りました。" },
+        { "type": "text", "value": "Praeforma につながっていないので、仕様は入っていません。", "tone": "warn", "when": { "path": "$reads.view.warnings", "empty": false } },
+        {
+          "type": "grid",
+          "columns": 4,
+          "body": [
+            { "type": "stat", "label": "ドメイン", "value": "{$reads.view.summary.domains|number}" },
+            { "type": "stat", "label": "仕様の合計", "value": "{$reads.view.summary.specs|number}" },
+            { "type": "stat", "label": "Praeforma の仕様", "value": "{$reads.view.summary.praeformaSpecs|number}" },
+            { "type": "stat", "label": "コードにつながった仕様の節", "value": "{$reads.view.summary.anatomiaSpecClauses|number}" },
+            { "type": "stat", "label": "両方あるドメイン", "value": "{$reads.view.summary.coveredDomains|number}" },
+            { "type": "stat", "label": "仕様だけのドメイン", "value": "{$reads.view.summary.specOnlyDomains|number}" },
+            { "type": "stat", "label": "コードだけのドメイン", "value": "{$reads.view.summary.codeOnlyDomains|number}" }
+          ]
+        }
+      ],
+      "when": { "path": "$reads.view.project", "empty": false }
+    }
+  ]
+}

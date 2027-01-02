@@ -1,0 +1,37 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "axis-list",
+  "title": "5 つの軸の点",
+  "props": { "id": { "type": "text" } },
+  "reads": { "one": { "op": "initiatives.get", "input": { "id": "{$props.id}" } } },
+  "words": { "axis": { "ux": "使い心地", "cost": "作る手間", "ai-feasibility": "AI で作れるか", "domain": "今の作りとの合い方", "discussion": "議論での賛成" } },
+  "body": [
+    {
+      "type": "section",
+      "title": "5 つの軸",
+      "body": [
+        { "type": "custom", "draw": "axis-radar", "with": { "axes": "{$reads.one.evaluation.axes}" } },
+        {
+          "type": "list",
+          "from": "$reads.one.evaluation.axes",
+          "key": "axis",
+          "title": "{axis|words:axis}",
+          "badges": [{ "value": "{score|number} 点" }],
+          "lines": ["確からしさ {confidence|number} (1 が最高)", { "value": "読めなかった物が {missing|count} 件あります", "tone": "warn", "when": { "path": "missing", "empty": false } }],
+          "body": [
+            {
+              "type": "list",
+              "from": "$reads.one.diff.axisDeltas",
+              "key": "axis",
+              "title": "前回との差 {delta|number}",
+              "where": { "path": "axis", "is": "{$up.axis}" },
+              "empty": "前回の採点はありません。"
+            }
+          ]
+        }
+      ],
+      "when": { "path": "$reads.one.evaluation", "empty": false }
+    }
+  ]
+}

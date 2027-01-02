@@ -1,0 +1,26 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "initiative-head",
+  "title": "施策の題と種類",
+  "props": { "id": { "type": "text" } },
+  "reads": { "one": { "op": "initiatives.get", "input": { "id": "{$props.id}" } } },
+  "words": { "kind": { "new-content": "新しく作る", "improvement": "直して良くする" } },
+  "body": [
+    {
+      "type": "section",
+      "title": "{$reads.one.initiative.title}",
+      "body": [
+        {
+          "type": "detail",
+          "rows": [
+            { "label": "種類", "value": "{$reads.one.initiative.kind|words:kind}" },
+            { "label": "プロジェクト", "value": "{$reads.one.initiative.project}" },
+            { "label": "リポジトリ", "value": "{$reads.one.initiative.repoPath}", "when": { "path": "$reads.one.initiative.repoPath", "empty": false } }
+          ]
+        }
+      ],
+      "when": { "path": "$reads.one.initiative.id", "empty": false }
+    }
+  ]
+}

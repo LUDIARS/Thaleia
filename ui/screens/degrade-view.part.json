@@ -1,0 +1,50 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "degrade-view",
+  "title": "直す事で壊す危なさ",
+  "props": { "id": { "type": "text" } },
+  "reads": { "one": { "op": "initiatives.get", "input": { "id": "{$props.id}" } } },
+  "words": { "kind": { "test": "テスト", "refactoring": "コードの整理" } },
+  "body": [
+    {
+      "type": "section",
+      "title": "直す事で壊す危なさ",
+      "body": [
+        { "type": "grid", "columns": 3, "body": [{ "type": "stat", "label": "危なさ (1 が最高)", "value": "{$reads.one.evaluation.degrade.risk|number}" }] },
+        {
+          "type": "detail",
+          "rows": [
+            { "label": "ほかから使われている度合い (0〜1)", "value": "{$reads.one.evaluation.degrade.breakdown.fanIn|number}" },
+            { "label": "よく直されている度合い (0〜1)", "value": "{$reads.one.evaluation.degrade.breakdown.hotspot|number}" },
+            { "label": "テストで守られている度合い (0〜1)", "value": "{$reads.one.evaluation.degrade.breakdown.regressionCoverage|number}" },
+            { "label": "仕様とコードのずれ (0〜1)", "value": "{$reads.one.evaluation.degrade.breakdown.layerMismatch|number}" }
+          ]
+        },
+        { "type": "section", "title": "Augur が求めた検査", "body": [{ "type": "text", "value": "{$reads.one.evaluation.degrade.requiredChecks|join:／|or:取れていません。}" }] },
+        {
+          "type": "section",
+          "title": "先に片づける事",
+          "body": [
+            {
+              "type": "list",
+              "from": "$reads.one.evaluation.degrade.repayFirst",
+              "key": "detail",
+              "title": "{label}",
+              "empty": "ありません。",
+              "badges": [{ "value": "{kind|words:kind}" }],
+              "lines": ["{detail}"]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "読めなかった物",
+          "body": [{ "type": "list", "from": "$reads.one.evaluation.degrade.missing", "key": "reason", "title": "{reason}" }],
+          "when": { "path": "$reads.one.evaluation.degrade.missing", "empty": false }
+        }
+      ],
+      "when": { "path": "$reads.one.evaluation.degrade", "empty": false }
+    }
+  ]
+}

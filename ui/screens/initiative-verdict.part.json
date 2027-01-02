@@ -1,0 +1,44 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "initiative-verdict",
+  "title": "いちばん新しい判定と総合点",
+  "props": { "id": { "type": "text" } },
+  "reads": { "one": { "op": "initiatives.get", "input": { "id": "{$props.id}" } }, "hold": { "op": "initiatives.hold", "input": { "id": "{$props.id}" } } },
+  "words": {
+    "verdict": { "go": "進めてよい", "conditional": "条件つきで進める", "defer": "見送る", "no-go": "進めない" },
+    "tone": { "go": "good", "conditional": "warn", "defer": "bad", "no-go": "bad" }
+  },
+  "body": [
+    {
+      "type": "text",
+      "value": "まだ採点していません。「採点する」を押すと、5 つの軸を見ます。",
+      "tone": "soft",
+      "when": [{ "path": "$reads.one.initiative.id", "empty": false }, { "path": "$reads.one.evaluation", "empty": true }]
+    },
+    {
+      "type": "section",
+      "title": "判定",
+      "body": [
+        { "type": "text", "value": "{$reads.one.evaluation.verdict|words:verdict}", "tone": "{$reads.one.evaluation.verdict|words:tone}" },
+        {
+          "type": "grid",
+          "columns": 3,
+          "body": [
+            { "type": "stat", "label": "総合点 (100 点まで)", "value": "{$reads.one.evaluation.total|number}" },
+            { "type": "stat", "label": "確からしさ (1 が最高)", "value": "{$reads.one.evaluation.confidence|number}" },
+            { "type": "stat", "label": "前回との差", "value": "{$reads.one.diff.totalDelta|number|or:前回なし}" }
+          ]
+        },
+        {
+          "type": "text",
+          "value": "読めなかった物が多いので、この判定は保留として扱ってください。確からしさが {$reads.hold.limit|number} に足りません。",
+          "tone": "warn",
+          "when": { "path": "$reads.hold.held", "is": true }
+        },
+        { "type": "text", "value": "{$reads.one.evaluation.evaluatedAt|datetime} に採点しました。", "tone": "soft" }
+      ],
+      "when": { "path": "$reads.one.evaluation", "empty": false }
+    }
+  ]
+}

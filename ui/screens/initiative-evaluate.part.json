@@ -1,0 +1,27 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "initiative-evaluate",
+  "title": "採点を始める所",
+  "props": { "id": { "type": "text" } },
+  "reads": { "one": { "op": "initiatives.get", "input": { "id": "{$props.id}" } } },
+  "body": [
+    {
+      "type": "action",
+      "label": "採点する",
+      "op": "initiatives.evaluate",
+      "input": { "id": "{$props.id}" },
+      "look": "main",
+      "when": { "path": "$reads.one.initiative.id", "empty": false },
+      "screen": "/initiatives/{$props.id}",
+      "confirm": [
+        {
+          "when": { "path": "$reads.one.initiative.discutere.gapId", "empty": true },
+          "value": "「{$reads.one.initiative.title}」を採点します。AI と外のサービスに聞くので、数分かかります。\n議論の番号が無いので、Discutere に新しい議論を作ります。"
+        },
+        "「{$reads.one.initiative.title}」を採点します。AI と外のサービスに聞くので、数分かかります。\n議論は {$reads.one.initiative.discutere.gapId} を使います。"
+      ],
+      "done": "採点しました。総合 {$result.evaluation.total|number} 点です。"
+    }
+  ]
+}

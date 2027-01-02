@@ -1,0 +1,40 @@
+{
+  "screens": [
+    {
+      "title": "施策の一覧と登録",
+      "route": "/",
+      "file": "native/src/screens/list_screen.cpp",
+      "scenes": ["initiatives", "initiative-new"],
+      "note": "登録を別のシーンに分けた。登録した後は、その施策へ移る。折れ線は同じ部品で描く。"
+    },
+    {
+      "title": "施策 1 件の採点",
+      "route": "/initiatives/{id}",
+      "file": "native/src/screens/detail_screen.cpp",
+      "scenes": ["initiative", "initiative-discussion", "initiative-risk", "initiative-evidence"],
+      "note": "1 枚に縦に並んでいた物を 4 つに分けた。割合 (%) は、書式に変換が無いので 0〜1 のまま出す。欠損の符号 (code) は出さず、訳だけを出す。点を押して 1 人の内訳を開く動きは、一覧の折りたたみに替えた。"
+    },
+    {
+      "title": "仕様とコードの見比べ",
+      "route": "/unified",
+      "file": "native/src/screens/unified_screen.cpp",
+      "scenes": ["unified"],
+      "note": "今は節を 4 つ、関数を 5 つで切っているが、折りたたみの中に全部出す。"
+    },
+    {
+      "title": "見つからない施策",
+      "route": "/initiatives/{id} (無い番号)",
+      "file": "native/src/screens/detail_screen.cpp",
+      "scenes": ["initiative"],
+      "note": "断りの文 (`initiative_not_found`) で出す。"
+    },
+    {
+      "title": "Node 版の画面 (施策)",
+      "route": "/ (Node 版)",
+      "file": "src/routes/evaluation-viewer.ts",
+      "scenes": ["initiatives", "initiative-new", "initiative", "initiative-discussion", "initiative-risk", "initiative-evidence"],
+      "note": "C++ の画面と項目を 1 つずつ比べた。落ちている物は無い。"
+    },
+    { "title": "Node 版の画面 (見比べ)", "route": "/unified (Node 版)", "file": "src/routes/unified-viewer.ts", "scenes": ["unified"], "note": "C++ の画面と項目を 1 つずつ比べた。落ちている物は無い。" }
+  ]
+}

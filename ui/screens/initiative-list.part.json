@@ -1,0 +1,35 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "initiative-list",
+  "title": "施策の一覧",
+  "emits": { "open": ["id"] },
+  "reads": { "all": { "op": "initiatives.list" } },
+  "words": {
+    "kind": { "new-content": "新しく作る", "improvement": "直して良くする" },
+    "verdict": { "go": "進めてよい", "conditional": "条件つきで進める", "defer": "見送る", "no-go": "進めない" },
+    "tone": { "go": "good", "conditional": "warn", "defer": "bad", "no-go": "bad" }
+  },
+  "body": [
+    {
+      "type": "list",
+      "from": "$reads.all.items",
+      "key": "id",
+      "title": "{title}",
+      "limit": 1000,
+      "empty": "まだ施策がありません。",
+      "badges": [
+        { "value": "{latest.verdict|words:verdict}", "tone": "{latest.verdict|words:tone}", "when": { "path": "latest", "empty": false } },
+        { "value": "まだ採点していません", "tone": "soft", "when": { "path": "latest", "empty": true } }
+      ],
+      "lines": [
+        "{kind|words:kind}。プロジェクト {project}",
+        { "value": "総合 {latest.total|number} 点。確からしさ {latest.confidence|number} (1 が最高)。{latest.evaluatedAt|datetime} に採点", "when": { "path": "latest", "empty": false } }
+      ],
+      "body": [
+        { "type": "custom", "draw": "score-line", "with": { "points": "{history}" }, "when": { "path": "history.1", "empty": false } },
+        { "type": "link", "label": "結果と根拠を見る", "emit": { "event": "open", "with": { "id": "{id}" } } }
+      ]
+    }
+  ]
+}

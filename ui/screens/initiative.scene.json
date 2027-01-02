@@ -1,0 +1,32 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "initiative",
+  "title": "判定と点",
+  "needs": [
+    { "part": "initiative-verdict", "why": "進めてよいかと、その確からしさを見ます。" },
+    { "part": "initiative-evaluate", "why": "企画を採点し、直した後にもう一度採点します。" },
+    { "part": "axis-list", "why": "どの軸が弱いかを見ます。" },
+    { "part": "reason-list", "why": "何を直せば進められるかを知ります。" }
+  ],
+  "state": { "id": "" },
+  "body": [
+    {
+      "type": "row",
+      "body": [
+        { "type": "link", "label": "施策の一覧", "go": "initiatives" },
+        { "type": "link", "label": "判定と点", "go": "initiative", "with": { "id": "{$state.id}" } },
+        { "type": "link", "label": "議論", "go": "initiative-discussion", "with": { "id": "{$state.id}" } },
+        { "type": "link", "label": "目新しさと危なさ", "go": "initiative-risk", "with": { "id": "{$state.id}" } },
+        { "type": "link", "label": "根拠", "go": "initiative-evidence", "with": { "id": "{$state.id}" } }
+      ]
+    },
+    { "type": "text", "value": "一覧から施策を選んでください。", "tone": "soft", "when": { "path": "$state.id", "empty": true } },
+    { "type": "part", "part": "upstream-notice" },
+    { "type": "part", "part": "initiative-head", "with": { "id": "{$state.id}" }, "when": { "path": "$state.id", "empty": false } },
+    { "type": "part", "part": "initiative-evaluate", "with": { "id": "{$state.id}" }, "when": { "path": "$state.id", "empty": false } },
+    { "type": "part", "part": "initiative-verdict", "with": { "id": "{$state.id}" }, "when": { "path": "$state.id", "empty": false } },
+    { "type": "part", "part": "axis-list", "with": { "id": "{$state.id}" }, "when": { "path": "$state.id", "empty": false } },
+    { "type": "part", "part": "reason-list", "with": { "id": "{$state.id}" }, "when": { "path": "$state.id", "empty": false } }
+  ]
+}

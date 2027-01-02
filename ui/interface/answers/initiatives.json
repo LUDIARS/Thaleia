@@ -1,0 +1,157 @@
+{
+  "config.get": {
+    "level": "read",
+    "about": "つながっている外のサービス",
+    "route": "GET /api/config",
+    "at": "native/src/routes/initiatives.cpp",
+    "output": {
+      "anatomia": "flag",
+      "discutere": "flag",
+      "augur": "flag",
+      "genius": "flag",
+      "ludus": "flag",
+      "praeforma": "flag",
+      "weights": { "ux": "number", "cost": "number", "ai-feasibility": "number", "domain": "number", "discussion": "number" },
+      "deferThreshold": "number",
+      "confidenceHoldThreshold": "number"
+    },
+    "errors": ["origin_forbidden"]
+  },
+  "initiatives.list": {
+    "level": "read",
+    "about": "施策の一覧。新しく変わった物から",
+    "route": "GET /api/initiatives",
+    "at": "native/src/routes/initiatives.cpp",
+    "output": {
+      "items": [
+        {
+          "id": "text",
+          "title": "text",
+          "kind": "=new-content|improvement",
+          "project": "text",
+          "updatedAt": "iso",
+          "latest": { "?": true, "evaluatedAt": "iso", "total": "number", "verdict": "=go|conditional|defer|no-go", "confidence": "number" },
+          "history": [{ "evaluatedAt": "iso", "total": "number", "verdict": "=go|conditional|defer|no-go" }]
+        }
+      ]
+    },
+    "errors": ["origin_forbidden"],
+    "note": "history は新しい 20 回分を、古い順に返す。"
+  },
+  "initiatives.get": {
+    "level": "read",
+    "about": "施策 1 件と、いちばん新しい採点、前回との差",
+    "route": "GET /api/initiatives/{id}",
+    "at": "native/src/routes/initiatives.cpp",
+    "input": { "id": "text:128" },
+    "output": {
+      "initiative": {
+        "id": "text",
+        "title": "text",
+        "kind": "=new-content|improvement",
+        "project": "text",
+        "body": "text",
+        "discutere": { "?": true, "gapId": "text" },
+        "ludus": { "?": true, "gameId": "text" },
+        "repoPath": "text?",
+        "createdAt": "iso",
+        "updatedAt": "iso"
+      },
+      "evaluation": {
+        "?": true,
+        "initiativeId": "text",
+        "title": "text",
+        "kind": "=new-content|improvement",
+        "project": "text",
+        "evaluatedAt": "iso",
+        "axes": [
+          {
+            "axis": "=ux|cost|ai-feasibility|domain|discussion",
+            "score": "number",
+            "confidence": "number",
+            "evidence": [{ "source": "=anatomia|discutere|augur|genius|llm|thaleia", "label": "text", "detail?": "text", "url?": "text?" }],
+            "missing": [{ "code": "text", "reason": "text" }]
+          }
+        ],
+        "discussion": {
+          "?": true,
+          "gapId": "text",
+          "personas": [
+            {
+              "personaId": "text",
+              "displayName": "text",
+              "traits": ["text"],
+              "feasibility": "number",
+              "experienceValue": "number",
+              "quadrant": "=I|II|III|IV",
+              "breakdown": { "opinion": "number", "consensus": "number", "traitFit": "number" },
+              "internal": "number",
+              "threshold": "number",
+              "pass": "flag",
+              "utterances": [{ "id": "text", "content": "text", "agree": "flag?", "score": "number?" }]
+            }
+          ],
+          "quadrantCounts": { "I": "integer", "II": "integer", "III": "integer", "IV": "integer" },
+          "majorityBonus": "number",
+          "topOpponentPenalty": "number",
+          "topOpponents": ["text"]
+        },
+        "banality": {
+          "?": true,
+          "banality": "number",
+          "penalty": "number",
+          "matches": [{ "source": "=ludus|discutere", "pattern": "text", "similarity": "number" }],
+          "method": "=token-overlap",
+          "missing": [{ "code": "text", "reason": "text" }]
+        },
+        "degrade": {
+          "?": true,
+          "risk": "number",
+          "breakdown": { "fanIn": "number", "hotspot": "number", "regressionCoverage": "number", "layerMismatch": "number" },
+          "requiredChecks": ["text"],
+          "repayFirst": [{ "kind": "=test|refactoring", "label": "text", "detail": "text" }],
+          "missing": [{ "code": "text", "reason": "text" }]
+        },
+        "total": "number",
+        "verdict": "=go|conditional|defer|no-go",
+        "confidence": "number",
+        "reasons": ["text"],
+        "conditions": ["text"],
+        "weights": { "*": "number" }
+      },
+      "diff": {
+        "?": true,
+        "previousAt": "iso?",
+        "totalDelta": "number?",
+        "verdictChanged": "flag",
+        "axisDeltas": [{ "axis": "=ux|cost|ai-feasibility|domain|discussion", "delta": "number" }]
+      },
+      "history": [{ "evaluatedAt": "iso", "total": "number", "verdict": "=go|conditional|defer|no-go", "confidence": "number" }]
+    },
+    "errors": ["initiative_not_found", "origin_forbidden"],
+    "note": "history は新しい 20 回分を、古い順に返す。"
+  },
+  "initiatives.create": {
+    "level": "write",
+    "about": "施策を登録する。採点はまだしない",
+    "route": "POST /api/initiatives",
+    "at": "native/src/routes/initiatives.cpp",
+    "input": { "title": "text", "kind": "=new-content|improvement", "project": "text", "body": "text", "repoPath?": "text", "gapId?": "text", "gameId?": "text" },
+    "output": { "id": "text", "title": "text" },
+    "errors": ["invalid_json", "invalid_input", "payload_too_large", "origin_forbidden"],
+    "note": "今の口は、議論の番号を `discutere.gapId`、ゲームの番号を `ludus.gameId` の中で受ける。画面の口では平らに受けて、中で入れ直す。"
+  },
+  "initiatives.evaluate": {
+    "level": "human",
+    "about": "施策を採点する。AI と外のサービスに聞くので数分かかる",
+    "route": "POST /api/initiatives/{id}/evaluate",
+    "at": "native/src/routes/initiatives.cpp",
+    "input": { "id": "text:128" },
+    "output": {
+      "evaluation": { "evaluatedAt": "iso", "total": "number", "verdict": "=go|conditional|defer|no-go", "confidence": "number" },
+      "diff": { "?": true, "totalDelta": "number?" }
+    },
+    "errors": ["initiative_not_found", "evaluation_failed", "origin_forbidden"],
+    "note": "議論の番号が無い施策では、Discutere に新しい議論を作り、その番号を施策に残す (`native/src/evaluators/discussion/engine.cpp`)。AI の使用量も減るので、人が押す操作にした。"
+  }
+}

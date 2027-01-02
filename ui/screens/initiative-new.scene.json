@@ -1,0 +1,11 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "initiative-new",
+  "title": "施策を登録する",
+  "needs": [{ "part": "initiative-form", "why": "採点する企画を入れます。" }],
+  "body": [
+    { "type": "link", "label": "施策の一覧", "go": "initiatives" },
+    { "type": "part", "part": "initiative-form", "on": { "made": { "go": "initiative", "with": { "id": "{$event.id}" } } } }
+  ]
+}

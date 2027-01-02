@@ -1,0 +1,56 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "banality-view",
+  "title": "ありふれ具合",
+  "props": { "id": { "type": "text" } },
+  "reads": { "one": { "op": "initiatives.get", "input": { "id": "{$props.id}" } } },
+  "words": { "source": { "ludus": "ゲームの辞書 (Ludus)", "discutere": "議論したゲーム (Discutere)" }, "method": { "token-overlap": "言葉の重なり" } },
+  "body": [
+    {
+      "type": "section",
+      "title": "ありふれ具合",
+      "body": [
+        {
+          "type": "grid",
+          "columns": 3,
+          "body": [
+            { "type": "stat", "label": "ありふれ具合 (1 が最高)", "value": "{$reads.one.evaluation.banality.banality|number}" },
+            { "type": "stat", "label": "総合から引いた点", "value": "{$reads.one.evaluation.banality.penalty|number}" },
+            { "type": "stat", "label": "比べ方", "value": "{$reads.one.evaluation.banality.method|words:method}" }
+          ]
+        },
+        {
+          "type": "table",
+          "from": "$reads.one.evaluation.banality.matches",
+          "key": "pattern",
+          "when": { "path": "$reads.one.evaluation.banality.matches", "empty": false },
+          "columns": [
+            { "label": "似ている物", "value": "{pattern}" },
+            { "label": "出どころ", "value": "{source|words:source}" },
+            { "label": "似ている度合い (0〜1)", "value": "{similarity|number}" }
+          ]
+        },
+        {
+          "type": "text",
+          "value": "比べる元が足りないので、目新しいかどうかを決められません。",
+          "tone": "warn",
+          "when": [{ "path": "$reads.one.evaluation.banality.matches", "empty": true }, { "path": "$reads.one.evaluation.banality.missing", "empty": false }]
+        },
+        {
+          "type": "text",
+          "value": "似ている物は見つかりませんでした。目新しい企画です。",
+          "tone": "good",
+          "when": [{ "path": "$reads.one.evaluation.banality.matches", "empty": true }, { "path": "$reads.one.evaluation.banality.missing", "empty": true }]
+        },
+        {
+          "type": "section",
+          "title": "読めなかった物",
+          "body": [{ "type": "list", "from": "$reads.one.evaluation.banality.missing", "key": "reason", "title": "{reason}" }],
+          "when": { "path": "$reads.one.evaluation.banality.missing", "empty": false }
+        }
+      ],
+      "when": { "path": "$reads.one.evaluation.banality", "empty": false }
+    }
+  ]
+}

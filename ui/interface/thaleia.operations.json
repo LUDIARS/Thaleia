@@ -1,0 +1,35 @@
+{
+ "format": "ludiars-ui/1",
+ "kind": "operations",
+ "name": "thaleia",
+ "contract": "th-front/1",
+ "operations": {
+  "config.get": {"level":"read","about":"つながっている外のサービス","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "initiatives.create": {
+   "level": "write",
+   "about": "施策を登録する。採点はまだしない",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "title": {"type":"string"},
+     "kind": {"type":"string","enum":["new-content","improvement"]},
+     "project": {"type":"string"},
+     "body": {"type":"string"},
+     "repoPath": {"type":"string"},
+     "gapId": {"type":"string"},
+     "gameId": {"type":"string"}
+    },
+    "required": ["title","kind","project","body"]
+   }
+  },
+  "initiatives.evaluate": {"level":"human","about":"施策を採点する。AI と外のサービスに聞くので数分かかる","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string","maxLength":128}},"required":["id"]}},
+  "initiatives.get": {"level":"read","about":"施策 1 件と、いちばん新しい採点、前回との差","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string","maxLength":128}},"required":["id"]}},
+  "initiatives.list": {"level":"read","about":"施策の一覧。新しく変わった物から","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "unified.get": {
+   "level": "read",
+   "about": "ドメインごとに、仕様とコードを並べた表",
+   "input": {"type":"object","additionalProperties":false,"properties":{"anatomiaProject":{"type":"string"},"pfProject":{"type":"string"},"label":{"type":"string"}},"required":["anatomiaProject"]}
+  }
+ }
+}
